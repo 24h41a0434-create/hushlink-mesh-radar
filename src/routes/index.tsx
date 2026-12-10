@@ -1,23 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BitChat } from "@/components/bitchat/BitChat";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "BitChat PQC — Post-Quantum Mesh Messenger" },
+      { name: "description", content: "Server-free, post-quantum encrypted mesh messenger with blinded contacts and PQC-TDM calls." },
+      { property: "og:title", content: "BitChat PQC — Post-Quantum Mesh Messenger" },
+      { property: "og:description", content: "Server-free, post-quantum encrypted mesh messenger with blinded contacts and PQC-TDM calls." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: BitChat,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
